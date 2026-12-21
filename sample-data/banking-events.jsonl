@@ -11,3 +11,6 @@
 {"timestamp":"2026-12-01T10:02:00Z","event_type":"transfer","account_id":"acct-2003","amount":275.0,"beneficiary_id":"payee-shared"}
 {"timestamp":"2026-12-01T10:05:00Z","event_type":"data_export","account_id":"employee-42","actor_id":"analyst","records":4500}
 {"timestamp":"2026-12-01T10:07:00Z","event_type":"malware_alert","account_id":"employee-42","actor_id":"endpoint:host-17"}
+{"timestamp":"2026-12-01T11:00:00Z","event_type":"payment","account_id":"acct-3001","amount":2100,"beneficiary_id":"payee-a"}
+{"timestamp":"2026-12-01T11:04:00Z","event_type":"payment","account_id":"acct-3001","amount":1900,"beneficiary_id":"payee-b"}
+{"timestamp":"2026-12-01T11:08:00Z","event_type":"transfer","account_id":"acct-3001","amount":1600,"beneficiary_id":"payee-c"}

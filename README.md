@@ -15,7 +15,8 @@ It is a local defensive analytics prototype: it does not connect to bank systems
 | Account takeover sequence | Password reset → new device → payment |
 | Reset then new device | Password reset followed by device enrollment |
 | High-value transfer | Payment/transfer >= 10,000 |
-| Shared beneficiary network | 3+ distinct sending accounts |\n| Rapid transfer burst | 3+ transfers totaling at least 5,000 within 10 minutes (RFC3339 timestamps) |
+| Shared beneficiary network | 3+ distinct sending accounts |
+| Rapid transfer burst | 3+ transfers totaling at least 5,000 within 10 minutes (RFC3339 timestamps) |
 | Bulk data export | Export of 1,000+ records |
 | Endpoint threat indicator | Malware/endpoint detection event |
 

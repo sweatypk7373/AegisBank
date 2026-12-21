@@ -15,7 +15,7 @@ It is a local defensive analytics prototype: it does not connect to bank systems
 | Account takeover sequence | Password reset → new device → payment |
 | Reset then new device | Password reset followed by device enrollment |
 | High-value transfer | Payment/transfer >= 10,000 |
-| Shared beneficiary network | 3+ distinct sending accounts |
+| Shared beneficiary network | 3+ distinct sending accounts |\n| Rapid transfer burst | 3+ transfers totaling at least 5,000 within 10 minutes (RFC3339 timestamps) |
 | Bulk data export | Export of 1,000+ records |
 | Endpoint threat indicator | Malware/endpoint detection event |
 
@@ -39,7 +39,7 @@ One JSON object per line. Supported fields:
 
 Recognized event types include `login_failed`, `auth_failure`, `password_reset`, `device_enrolled`, `new_device`, `payment`, `transfer`, `data_export`, `bulk_export`, `malware_alert`, and `endpoint_detection`.
 
-Missing fields default to empty/zero. Timestamps are retained as evidence but this first version correlates by input sequence, not wall-clock windows.
+Missing fields default to empty/zero. Timestamps are parsed as RFC3339 for the 10-minute rapid-transfer rule. Other sequence rules still use input order. Invalid or missing timestamps are ignored by time-window detection.
 
 ## Architecture
 

@@ -1,0 +1,13 @@
+{"timestamp":"2026-12-01T09:00:00Z","event_type":"login_failed","account_id":"acct-1001","actor_id":"customer","ip":"203.0.113.8","device_id":"browser-a"}
+{"timestamp":"2026-12-01T09:00:04Z","event_type":"login_failed","account_id":"acct-1001","actor_id":"customer","ip":"203.0.113.8","device_id":"browser-a"}
+{"timestamp":"2026-12-01T09:00:08Z","event_type":"login_failed","account_id":"acct-1001","actor_id":"customer","ip":"203.0.113.8","device_id":"browser-a"}
+{"timestamp":"2026-12-01T09:00:12Z","event_type":"login_failed","account_id":"acct-1001","actor_id":"customer","ip":"203.0.113.8","device_id":"browser-a"}
+{"timestamp":"2026-12-01T09:00:16Z","event_type":"login_failed","account_id":"acct-1001","actor_id":"customer","ip":"203.0.113.8","device_id":"browser-a"}
+{"timestamp":"2026-12-01T09:01:00Z","event_type":"password_reset","account_id":"acct-1001","actor_id":"customer","ip":"203.0.113.8"}
+{"timestamp":"2026-12-01T09:02:00Z","event_type":"device_enrolled","account_id":"acct-1001","actor_id":"customer","ip":"203.0.113.8","device_id":"new-device-9"}
+{"timestamp":"2026-12-01T09:03:00Z","event_type":"payment","account_id":"acct-1001","ip":"203.0.113.8","amount":12500.0,"beneficiary_id":"payee-77"}
+{"timestamp":"2026-12-01T10:00:00Z","event_type":"transfer","account_id":"acct-2001","amount":250.0,"beneficiary_id":"payee-shared"}
+{"timestamp":"2026-12-01T10:01:00Z","event_type":"transfer","account_id":"acct-2002","amount":310.0,"beneficiary_id":"payee-shared"}
+{"timestamp":"2026-12-01T10:02:00Z","event_type":"transfer","account_id":"acct-2003","amount":275.0,"beneficiary_id":"payee-shared"}
+{"timestamp":"2026-12-01T10:05:00Z","event_type":"data_export","account_id":"employee-42","actor_id":"analyst","records":4500}
+{"timestamp":"2026-12-01T10:07:00Z","event_type":"malware_alert","account_id":"employee-42","actor_id":"endpoint:host-17"}

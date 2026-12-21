@@ -1,4 +1,5 @@
 use anyhow::{Context, Result};
+use chrono::DateTime;
 use clap::Parser;
 use serde::{Deserialize, Serialize};
 use std::{collections::{HashMap, HashSet}, fs::File, io::{BufRead, BufReader}, path::PathBuf};
@@ -87,6 +88,7 @@ fn analyze(events: &[Event]) -> Report {
     let mut reset_accounts: HashMap<String, usize> = HashMap::new();
     let mut enrolled_devices: HashMap<String, Vec<(usize, String)>> = HashMap::new();
     let mut payments: HashMap<String, Vec<(usize, f64, String)>> = HashMap::new();
+    let mut timed_payments: HashMap<String, Vec<(usize, i64, f64, String)>> = HashMap::new();
     let mut beneficiary_senders: HashMap<String, HashSet<String>> = HashMap::new();
     let mut alerts = Vec::new();
     let mut accounts = HashSet::new();
@@ -105,6 +107,9 @@ fn analyze(events: &[Event]) -> Report {
             "payment" | "transfer" => {
                 if !e.account_id.is_empty() {
                     payments.entry(e.account_id.clone()).or_default().push((i, e.amount, e.beneficiary_id.clone()));
+                    if let Some(ts) = parse_timestamp(&e.timestamp) {
+                        timed_payments.entry(e.account_id.clone()).or_default().push((i, ts, e.amount, e.beneficiary_id.clone()));
+                    }
                 }
                 if !e.beneficiary_id.is_empty() && !e.account_id.is_empty() {
                     beneficiary_senders.entry(e.beneficiary_id.clone()).or_default().insert(e.account_id.clone());
@@ -160,6 +165,27 @@ fn analyze(events: &[Event]) -> Report {
             }
         }
     }
+    // Detect rapid transfer bursts using parsed RFC3339 timestamps, not input order.
+    for (account, txns) in &mut timed_payments {
+        txns.sort_by_key(|entry| entry.1);
+        let mut left = 0usize;
+        let mut total = 0.0f64;
+        for right in 0..txns.len() {
+            total += txns[right].2;
+            while txns[right].1 - txns[left].1 > 600 {
+                total -= txns[left].2;
+                left += 1;
+            }
+            let count = right - left + 1;
+            if count >= 3 && total >= 5_000.0 {
+                let indexes = txns[left..=right].iter().map(|x| x.0).collect();
+                alerts.push(alert("HIGH", 84, "rapid_transfer_burst", account,
+                    format!("{} transfers totaling {:.2} occurred within a 10-minute window.", count, total), indexes));
+                break;
+            }
+        }
+    }
+
     for (beneficiary, senders) in &beneficiary_senders {
         if senders.len() >= 3 {
             alerts.push(alert("HIGH", 83, "shared_beneficiary_network", "multiple",
@@ -177,6 +203,10 @@ fn analyze(events: &[Event]) -> Report {
             "This tool performs offline triage only; it does not connect to or modify banking systems.".into(),
         ],
     }
+}
+
+fn parse_timestamp(value: &str) -> Option<i64> {
+    DateTime::parse_from_rfc3339(value).ok().map(|dt| dt.timestamp())
 }
 
 fn alert(severity: &str, score: u8, rule: &str, account_id: &str, evidence: String, event_indexes: Vec<usize>) -> Alert {
